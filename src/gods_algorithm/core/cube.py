@@ -77,7 +77,7 @@ def _move_permutation(n: int, move: Move) -> NDArray[np.intp]:
             raise ValueError(f"{move} needs a cube of at least {move.depth}x{move.depth}")
         layers = (move.depth,)
     quarter = _quarter_turn(n, move.base, layers)
-    result = np.arange(quarter.size, dtype=np.intp)
+    result: NDArray[np.intp] = np.arange(quarter.size, dtype=np.intp)
     for _ in range(move.amount):
         result = result[quarter]
     return result
